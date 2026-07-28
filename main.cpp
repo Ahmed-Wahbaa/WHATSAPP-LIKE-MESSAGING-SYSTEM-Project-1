@@ -7,9 +7,6 @@ using namespace std;
 // ========================
 //       USER CLASS
 // ========================
-// ========================
-//       USER CLASS
-// ========================
 class User {
 private:
     string username;
