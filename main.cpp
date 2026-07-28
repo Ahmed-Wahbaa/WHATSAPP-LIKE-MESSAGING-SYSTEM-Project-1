@@ -7,6 +7,9 @@ using namespace std;
 // ========================
 //       USER CLASS
 // ========================
+// ========================
+//       USER CLASS
+// ========================
 class User {
 private:
     string username;
@@ -17,52 +20,65 @@ private:
 
 public:
     User() {
-        // TODO: Implement default constructor
+        username = "";
+        password = "";
+        phoneNumber = "";
+        status = "";
+
+        time_t now = time(0);
+        lastSeen = ctime(&now);
+
+        if (!lastSeen.empty() && lastSeen.back() == '\n')
+            lastSeen.pop_back();
     }
 
     User(string uname, string pwd, string phone) {
-        // TODO: Implement parameterized constructor
+        username = uname;
+        password = pwd;
+        phoneNumber = phone;
+        status = "Online";
+
+        updateLastSeen();
     }
 
     string getUsername() const {
-        // TODO: Implement getter
-        return "";
+        return username;
     }
 
     string getPhoneNumber() const {
-        // TODO: Implement getter
-        return "";
+        return phoneNumber;
     }
 
     string getStatus() const {
-        // TODO: Implement getter
-        return "";
+        return status;
     }
 
     string getLastSeen() const {
-        // TODO: Implement getter
-        return "";
+        return lastSeen;
     }
 
     void setStatus(string newStatus) {
-        // TODO: Implement setter
+        status = newStatus;
     }
 
     void setPhoneNumber(string phone) {
-        // TODO: Implement setter
+        phoneNumber = phone;
     }
 
     void updateLastSeen() {
-        // TODO: Implement last seen update
+        time_t now = time(0);
+        lastSeen = ctime(&now);
+
+        if (!lastSeen.empty() && lastSeen.back() == '\n')
+            lastSeen.pop_back();
     }
 
     bool checkPassword(string pwd) const {
-        // TODO: Implement password check
-        return false;
+        return password == pwd;
     }
 
     void changePassword(string newPwd) {
-        // TODO: Implement password change
+        password = newPwd;
     }
 };
 
