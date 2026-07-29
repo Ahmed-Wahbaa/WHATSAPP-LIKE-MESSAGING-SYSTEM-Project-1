@@ -195,16 +195,24 @@ private:
     string user2;
 
 public:
-    PrivateChat(string u1, string u2) {
-        // TODO: Implement constructor
+    PrivateChat(string u1, string u2) : user1(u1), user2(u2) {
+        participants.push_back(user1);
+        participants.push_back(user2);
+        chatName = "chat between " + user1 + " and " + user2;
     }
 
     void displayChat() const override {
-        // TODO: Implement private chat display
+        cout << "=== " << chatName << " ===" << endl;
+
+        for (int i = 0; i < messages.size(); i++)
+        {
+            messages[i].display();
+        }
+        showTypingIndicator(user1);
     }
 
     void showTypingIndicator(const string& username) const {
-        // TODO: Implement typing indicator
+        cout << username << " is typing..." << endl;
     }
 };
 
