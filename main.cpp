@@ -82,7 +82,7 @@ public:
 // ========================
 //      MESSAGE CLASS
 // ========================
-class Message
+class Message // branch
 {
 private:
     string sender;
