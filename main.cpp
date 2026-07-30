@@ -82,7 +82,8 @@ public:
 // ========================
 //      MESSAGE CLASS
 // ========================
-class Message {
+class Message // branch
+{
 private:
     string sender;
     string content;
@@ -91,60 +92,105 @@ private:
     Message* replyTo;
 
 public:
-    Message() {
-        // TODO: Implement default constructor
+    // Default Constructor
+    Message()
+    {
+        sender = "";
+        content = "";
+        status = "";
+        replyTo = nullptr;
+        updateTimestamp();
     }
 
-    Message(string sndr, string cntnt) {
-        // TODO: Implement parameterized constructor
+    // Parameterized Constructor
+    Message(string s, string c)
+    {
+        sender = s;
+        content = c;
+        status = "sent";
+        replyTo = nullptr;
+        updateTimestamp();
     }
 
-    string getContent() const {
-        // TODO: Implement getter
-        return "";
+    // Getters
+    string getSender()
+    {
+        return sender;
     }
 
-    string getSender() const {
-        // TODO: Implement getter
-        return "";
+    string getContent()
+    {
+        return content;
     }
 
-    string getTimestamp() const {
-        // TODO: Implement getter
-        return "";
+    string getTimestamp()
+    {
+        return timestamp;
     }
 
-    string getStatus() const {
-        // TODO: Implement getter
-        return "";
+    string getStatus()
+    {
+        return status;
     }
 
-    Message* getReplyTo() const {
-        // TODO: Implement getter
-        return nullptr;
+    Message* getReplyTo()
+    {
+        return replyTo;
     }
 
-    void setStatus(string newStatus) {
-        // TODO: Implement setter
+    // Setters
+    void setStatus(string s)
+    {
+        status = s;
     }
 
-    void setReplyTo(Message* msg) {
-        // TODO: Implement setter
+    void setReplyTo(Message* msg)
+    {
+        replyTo = msg;
     }
 
-    void updateTimestamp() {
-        // TODO: Implement timestamp update
+    // Update Time
+    void updateTimestamp()
+    {
+        time_t now = time(0);
+        timestamp = ctime(&now);
+
+        if (!timestamp.empty() && timestamp.back() == '\n')
+            timestamp.pop_back();
     }
 
-    void display() const {
-        // TODO: Implement message display
+    // Display Message
+    void display()
+    {
+        cout << "[" << timestamp << "] "
+             << sender << ": "
+             << content
+             << " (" << status << ")";
+
+        if (replyTo != nullptr)
+        {
+            cout << "  Reply to: "
+                 << replyTo->getContent();
+        }
+
+        cout << endl;
     }
 
-    void addEmoji(string emojiCode) {
-        // TODO: Implement emoji support
+    // Add Emoji
+    void addEmoji(string emojiCode)
+    {
+        if (emojiCode == ":)")
+            content += " 🙂";
+        else if (emojiCode == ":(")
+            content += " 🙁";
+        else if (emojiCode == ":D")
+            content += " 😃";
+        else if (emojiCode == "<3")
+            content += " ❤️";
+        else if (emojiCode == ":thumbsup:")
+            content += " 👍";
     }
 };
-
 // ========================
 //       CHAT CLASS (BASE)
 // ========================
