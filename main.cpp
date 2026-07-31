@@ -202,33 +202,47 @@ protected:
 
 public:
     Chat() {
-        // TODO: Implement default constructor
+        participants = vector<string>();
+        messages = vector<Message>();
+        chatName = "";
     }
 
     Chat(vector<string> users, string name) {
-        // TODO: Implement parameterized constructor
-    }
+        participants = users;
+        chatName = name;
+        }
 
     void addMessage(const Message& msg) {
-        // TODO: Implement message addition
+         messages.push_back(msg);
     }
 
     bool deleteMessage(int index, const string& username) {
-        // TODO: Implement message deletion
-        return false;
+        if (index >= 0 && index < messages.size()) {
+        if (messages[index].getSender() == username) {
+            messages.erase(messages.begin() + index);
+  return true;
+    }
+}
+  return false;
     }
 
     virtual void displayChat() const {
-        // TODO: Implement chat display
+         for (int i = 0; i < messages.size(); i++) {
+            messages[i].display();
+        }
     }
 
     vector<Message> searchMessages(string keyword) const {
-        // TODO: Implement message search
-        return {};
+        vector<Message> result;
+        for (int i = 0; i < messages.size(); i++) {
+                if (messages[i].getContent().find(keyword) != string::npos) {
+                    result.push_back(messages[i]);
+                    }
+        }
+        return result;
     }
+void exportToFile(const string& filename) const {
 
-    void exportToFile(const string& filename) const {
-        // TODO: Implement export to file
     }
 };
 
