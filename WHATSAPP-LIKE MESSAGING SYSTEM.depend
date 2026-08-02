@@ -1,7 +1,0 @@
-# depslib dependency file v1.0
-1785675286 source:c:\users\ahmme\onedrive\desktop\whatsapp-like messaging system\main.cpp
-	<iostream>
-	<vector>
-	<string>
-	<ctime>
-
