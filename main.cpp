@@ -113,27 +113,27 @@ public:
     }
 
     // Getters
-    string getSender()
+    string getSender() const
     {
         return sender;
     }
 
-    string getContent()
+    string getContent() const
     {
         return content;
     }
 
-    string getTimestamp()
+    string getTimestamp() const
     {
         return timestamp;
     }
 
-    string getStatus()
+    string getStatus() const
     {
         return status;
     }
 
-    Message* getReplyTo()
+    Message* getReplyTo() const
     {
         return replyTo;
     }
@@ -160,7 +160,7 @@ public:
     }
 
     // Display Message
-    void display()
+    void display() const
     {
         cout << "[" << timestamp << "] "
              << sender << ": "
@@ -320,7 +320,7 @@ public:
 
         for (int i = 0; i < participants.size(); i++) {
             if (participants[i] == userToRemove) {
-                participants.erase(participants.begin() + i;
+                participants.erase(participants.begin() + i);
 
                 //remove from admin too
                 for (int j = 0; j < admins.size(); j++) {
@@ -414,36 +414,36 @@ private:
     vector<User> users;
     vector<Chat*> chats;
     int currentUserIndex;
-    
+
     int findUserIndex(string username) const {
-        for(int i = 0; i <(int)users.size(); i++) 
+        for(int i = 0; i <(int)users.size(); i++)
         {
             if(users[i].getUsername() == username)
                return i;
         }
         return -1;
     }
-    
+
     bool isLoggedIn() const {
         if(currentUserIndex != -1)
             return true;
         return false;
     }
-    
+
     string getCurrentUsername() const {
         return users[currentUserIndex].getUsername();
     }
-    
+
 public:
     WhatsApp() : currentUserIndex(-1) {}
-    
+
     ~WhatsApp() {
         for (Chat* c : chats) {
             delete c;
         }
         chats.clear();
     }
-    
+
     void signUp() {
         string username;
         cout << "**********************\n" << "\tSign Up\n" << "**********************\n";
@@ -514,12 +514,12 @@ public:
         users[currentUserIndex].setStatus("Online");
         cout << getCurrentUsername() << " is Logged In Successfully!\n";
     }
-    
+
     void startPrivateChat() {
         string user1 = getCurrentUsername();
         string user2;
         cout << "**********************\n" << "\tPrivate Chat\n" << "**********************\n";
-        
+
         while(1) {
             cout << "Enter the Second Username: ";
             cin >> user2;
@@ -583,24 +583,20 @@ public:
         chats.push_back(group);
         cout << "Group Chat created successfully!\n";
     }
-    
-    void viewChats() const {
-        if (!isLoggedIn()) return;
-        
-        string currentUser = getCurrentUsername();
-        bool found = false;
 
-        for (size_t i = 0; i < chats.size(); ++i) {
-            if (chats[i]->isParticipant(currentUser)) {
-                chats[i]->displayChat();
-                found = true;
-            }
-        }
+   void viewChats() const {
+    if (!isLoggedIn())
+        return;
 
-        if (!found) {
-            cout << "No active chats found for " << currentUser << ".\n";
-        }
+    if (chats.empty()) {
+        cout << "No chats available.\n";
+        return;
     }
+
+    for (int i = 0; i < chats.size(); i++) {
+        chats[i]->displayChat();
+    }
+}
 
     void logout() {
         if (isLoggedIn()) {
@@ -609,7 +605,7 @@ public:
             currentUserIndex = -1;
             cout << "Logged out successfully.\n";
         }
-    }
+
 }
     void run() {
         while (true) {
