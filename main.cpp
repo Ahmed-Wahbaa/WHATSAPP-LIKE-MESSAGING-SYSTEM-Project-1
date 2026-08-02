@@ -414,49 +414,203 @@ private:
     vector<User> users;
     vector<Chat*> chats;
     int currentUserIndex;
-
+    
     int findUserIndex(string username) const {
-        // TODO: Implement user search
+        for(int i = 0; i <(int)users.size(); i++) 
+        {
+            if(users[i].getUsername() == username)
+               return i;
+        }
         return -1;
     }
-
+    
     bool isLoggedIn() const {
-        // TODO: Implement login check
+        if(currentUserIndex != -1)
+            return true;
         return false;
     }
-
+    
     string getCurrentUsername() const {
-        // TODO: Implement get current user
-        return "";
+        return users[currentUserIndex].getUsername();
     }
-
+    
 public:
     WhatsApp() : currentUserIndex(-1) {}
-
+    
+    ~WhatsApp() {
+        for (Chat* c : chats) {
+            delete c;
+        }
+        chats.clear();
+    }
+    
     void signUp() {
-        // TODO: Implement user registration
+        string username;
+        cout << "**********************\n" << "\tSign Up\n" << "**********************\n";
+        while(1) {
+            cout << "Enter your Username: ";
+            cin >> username;
+            if(findUserIndex(username) != -1) {
+                cout << "This Username Already exists!!\n";
+                continue;
+            }
+            break;
+        }
+
+        string password;
+        while(1) {
+            cout << "Enter your Password: ";
+            cin >> password;
+            if (password.size() < 6) {
+                cout << "Invalid Password Input! Must be 6 characters or more\n";
+                continue;
+            }
+            break;
+        }
+
+        string phonenumber;
+        while(1) {
+            cout << "Enter your Phone Number: ";
+            cin >> phonenumber;
+            if (phonenumber.size() < 11) {
+                cout << "Invalid Phone Number Input! Must be 11 characters or more\n";
+                continue;
+            }
+            break;
+        }
+
+        User u(username, password, phonenumber);
+        users.push_back(u);
+        cout << " User created; " << username << " can subsequently log in with those credentials.\n";
     }
 
     void login() {
-        // TODO: Implement user login
-    }
+        string username;
+        cout << "**********************\n" << "\tLog In\n" << "**********************\n";
+        while(1) {
+            cout << "Enter your Username: ";
+            cin >> username;
+            int idx = findUserIndex(username);
+            if(idx == -1) {
+                cout << "This Username doesn't exist!!\n";
+                continue;
+            }
+            currentUserIndex = idx;
+            break;
+        }
 
+        string password;
+        while(1) {
+            cout << "Enter your Password: ";
+            cin >> password;
+            if (users[currentUserIndex].checkPassword(password) == false) {
+                cout << "Wrong Password Input\n";
+                continue;
+            }
+            break;
+        }
+
+        users[currentUserIndex].updateLastSeen();
+        users[currentUserIndex].setStatus("Online");
+        cout << getCurrentUsername() << " is Logged In Successfully!\n";
+    }
+    
     void startPrivateChat() {
-        // TODO: Implement private chat creation
+        string user1 = getCurrentUsername();
+        string user2;
+        cout << "**********************\n" << "\tPrivate Chat\n" << "**********************\n";
+        
+        while(1) {
+            cout << "Enter the Second Username: ";
+            cin >> user2;
+            if(findUserIndex(user2) == -1) {
+                cout << "This Username Doesn't Exist!!\n";
+                continue;
+            }
+            if(user2 == user1) {
+                cout << "You cannot start a private chat with yourself!!\n";
+                continue;
+            }
+            break;
+        }
+
+        PrivateChat* privchat = new PrivateChat(user1, user2);
+        chats.push_back(privchat);
+        cout << "Private Chat has been created successfully\n";
     }
 
     void createGroup() {
-        // TODO: Implement group creation
-    }
+        string groupadmin = getCurrentUsername();
+        cout << "**********************\n" << "\tCreate Group\n" << "**********************\n";
 
+        int n;
+        while(1) {
+            cout << "Enter the number of members: ";
+            cin >> n;
+            if(n < 2) {
+                cout << "Group Chats should have atleast 2 Members\n";
+                continue;
+            }
+            break;
+        }
+
+        vector<string> members;
+        members.push_back(groupadmin);
+        for(int i = 1; i < n; i++) {
+            string username;
+            while(1) {
+                cout << "Enter Member " << i << "'s Username: ";
+                cin >> username;
+                if(findUserIndex(username) == -1) {
+                    cout << "This Username Doesn't Exist!!\n";
+                    continue;
+                }
+                break;
+            }
+            members.push_back(username);
+        }
+
+        cin.ignore();
+        string description;
+        string name;
+        cout << "Enter The Group Chat's Name: ";
+        getline(cin, name);
+        cout << "Enter The Group's Description: ";
+        getline(cin, description);
+
+        GroupChat* group = new GroupChat(members, name, groupadmin);
+        group->setDescription(description);
+        chats.push_back(group);
+        cout << "Group Chat created successfully!\n";
+    }
+    
     void viewChats() const {
-        // TODO: Implement chat viewing
+        if (!isLoggedIn()) return;
+        
+        string currentUser = getCurrentUsername();
+        bool found = false;
+
+        for (size_t i = 0; i < chats.size(); ++i) {
+            if (chats[i]->isParticipant(currentUser)) {
+                chats[i]->displayChat();
+                found = true;
+            }
+        }
+
+        if (!found) {
+            cout << "No active chats found for " << currentUser << ".\n";
+        }
     }
 
     void logout() {
-        // TODO: Implement logout
+        if (isLoggedIn()) {
+            users[currentUserIndex].setStatus("Offline");
+            users[currentUserIndex].updateLastSeen();
+            currentUserIndex = -1;
+            cout << "Logged out successfully.\n";
+        }
     }
-
+}
     void run() {
         while (true) {
             if (!isLoggedIn()) {
