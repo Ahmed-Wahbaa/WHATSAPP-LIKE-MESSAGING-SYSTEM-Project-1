@@ -287,37 +287,122 @@ private:
 public:
     GroupChat(vector<string> users, string name, string creator) {
         // TODO: Implement constructor
+        chatName = name;
+        participants = users;
+
+        //ensure creator is included
+        if (!isParticipant(creator))
+            participants.push_back(creator);
+
+        // creator is admin
+        admins.push_back(creator);
+
+        description = "";
     }
 
     void addAdmin(string newAdmin) {
         // TODO: Implement add admin
+        if (!isParticipant(newAdmin)) {
+            cout << newAdmin << " is not a participant." << endl;
+            return;
+        }
+
+        if (!isAdmin(newAdmin)) {
+            admins.push_back(newAdmin);
+            cout << newAdmin << " is now an admin." << endl;
+        }
     }
 
     bool removeParticipant(const string& admin, const string& userToRemove) {
         // TODO: Implement remove participant
+        if (!isAdmin(admin))
+            return false;
+
+        for (int i = 0; i < participants.size(); i++) {
+            if (participants[i] == userToRemove) {
+                participants.erase(participants.begin() + i;
+
+                //remove from admin too
+                for (int j = 0; j < admins.size(); j++) {
+                    if (admins[j] == userToRemove) {
+                        admins.erase(admins.begin() + j);
+                        break;
+                    }
+                }
+
+                return true;
+            }
+        }
+
         return false;
     }
 
     bool isAdmin(string username) const {
         // TODO: Implement admin check
+        for (int i = 0; i < admins.size(); i++) {
+            if (admins[i] == username)
+                return true;
+        }
+
         return false;
     }
 
     bool isParticipant(string username) const {
         // TODO: Implement participant check
+        for (int i = 0; i < participants.size(); i++) {
+            if (participants[i] == username)
+                return true;
+        }
+
         return false;
     }
 
     void setDescription(string desc) {
         // TODO: Implement set description
+        description = desc;
     }
 
     void displayChat() const override {
         // TODO: Implement group chat display
+        cout << "\n== GROUP CHAT ==" << endl;
+        cout << "Group: " << chatName << endl;
+
+        //desc.
+        cout << "Description: ";
+        if (description.empty())
+            cout << "(none)";
+        else
+            cout << description;
+        cout << endl;
+
+        //partic.
+        cout << "\nParticipants:" << endl;
+        for (int i = 0; i < participants.size(); i++)
+            cout << "- " << participants[i] << endl;
+
+        //admins.
+        cout << "\nAdmins:" << endl;
+        for (int i = 0; i < admins.size(); i++)
+            cout << "- " << admins[i] << endl;
+
+        //msg
+        cout << "\nMessages:" << endl;
+        if (messages.empty()) {
+            cout << "No messages yet." << endl;
+        }
+        else {
+            for (int i = 0; i < messages.size(); i++)
+                messages[i].display();
+        }
+
+        cout << "====" << endl;
     }
 
     void sendJoinRequest(const string& username) {
         // TODO: Implement join request
+        cout << username
+            << " has requested to join group \""
+            << chatName << "\"." << endl;
     }
 };
 
