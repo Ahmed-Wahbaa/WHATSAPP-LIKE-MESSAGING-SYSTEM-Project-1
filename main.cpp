@@ -2,6 +2,7 @@
 #include <vector>
 #include <string>
 #include <ctime>
+#include <fstream>
 using namespace std;
 
 // ========================
@@ -242,8 +243,35 @@ public:
         return result;
     }
 void exportToFile(const string& filename) const {
+    ofstream outFile(filename);
 
+    if (!outFile.is_open()) {
+        cout << "Error opening file." << endl;
+        return;
     }
+
+    outFile << "Chat Name: " << chatName << endl;
+    outFile << "Participants:" << endl;
+
+    for (int i = 0; i < participants.size(); i++) {
+        outFile << "- " << participants[i] << endl;
+    }
+
+    outFile << endl;
+    outFile << "Messages:" << endl;
+
+    for (int i = 0; i < messages.size(); i++) {
+        outFile << "[" << messages[i].getTimestamp() << "] ";
+        outFile << messages[i].getSender() << ": ";
+        outFile << messages[i].getContent();
+        outFile << " (" << messages[i].getStatus() << ")";
+        outFile << endl;
+    }
+
+    outFile.close();
+
+    cout << "Chat exported successfully to " << filename << endl;
+}
 };
 
 // ========================
@@ -594,7 +622,32 @@ public:
     }
 
     for (int i = 0; i < chats.size(); i++) {
+        cout << "\nChat " << i + 1 << endl;
         chats[i]->displayChat();
+    }
+
+    char choice;
+    cout << "\nDo you want to export a chat? (y/n): ";
+    cin >> choice;
+
+    if (choice == 'y' || choice == 'Y') {
+        int chatNumber;
+        string fileName;
+
+        cout << "Enter chat number: ";
+        cin >> chatNumber;
+
+        if (chatNumber >= 1 && chatNumber <= chats.size()) {
+            cout << "Enter file name: ";
+            cin >> fileName;
+
+            chats[chatNumber - 1]->exportToFile(fileName);
+
+            cout << "Export completed successfully!" << endl;
+        }
+        else {
+            cout << "Invalid chat number!" << endl;
+        }
     }
 }
 
